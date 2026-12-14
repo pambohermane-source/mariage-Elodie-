@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plan de table — Élodie &amp; Stéphane</title>
+<meta name="description" content="Trouvez votre table pour la soirée du mariage d'Élodie et Stéphane, 24 décembre 2026.">
+<meta name="theme-color" content="#FBF7F4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='47' fill='%23FBF7F4' stroke='%23C4664A' stroke-width='3'/%3E%3Ctext x='41' y='64' text-anchor='middle' font-family='Georgia,serif' font-size='44' fill='%232B2826'%3EE%3C/text%3E%3Ctext x='60' y='66' text-anchor='middle' font-family='Georgia,serif' font-size='46' font-style='italic' fill='%23C4664A'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#2B2826; --soft:#5E504A; --mute:#6E625C; --terra:#C4664A; --terra-d:#9E4A32; --cream:#FBF7F4; --blush:#FBF1EC; --line:#E8DDD7; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; min-height: 100vh; background: var(--cream); color: var(--ink); font-family: 'Jost', system-ui, sans-serif; font-weight: 300; }
+  ::selection { background: #F3C9B9; }
+  a { color: var(--terra-d); }
+  .wrap { max-width: 720px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) 20px 60px; }
+  header { text-align: center; padding: 18px 0 26px; }
+  .mono { width: 64px; height: 64px; margin: 0 auto 18px; display: grid; place-items: center; border: 1.5px solid var(--terra); border-radius: 50%; font-family: 'Cormorant Garamond', serif; font-size: 26px; }
+  .mono em { color: var(--terra); }
+  .kick { font-size: 12px; letter-spacing: .32em; text-transform: uppercase; color: var(--terra-d); margin: 0 0 12px; }
+  h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(42px, 11vw, 64px); line-height: 1; letter-spacing: -.01em; margin: 0 0 14px; }
+  h1 em { color: var(--terra); }
+  .lead { font-size: 16px; line-height: 1.6; color: var(--soft); margin: 0 auto; max-width: 32ch; }
+
+  .search { position: sticky; top: 0; z-index: 5; padding: 12px 0 14px; background: linear-gradient(var(--cream) 78%, rgba(251,247,244,0)); }
+  .search label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .field { position: relative; }
+  .field svg { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); color: var(--terra); pointer-events: none; }
+  input[type=search] { width: 100%; font: 300 20px 'Jost', sans-serif; color: var(--ink); background: #fff; border: 1.5px solid #E4D3CB; border-radius: 100px; padding: 18px 54px 18px 56px; outline: none; box-shadow: 0 22px 48px -34px rgba(120,60,40,.55); -webkit-appearance: none; appearance: none; }
+  input[type=search]::-webkit-search-cancel-button { display: none; }
+  input[type=search]:focus { border-color: var(--terra); }
+  .clear { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border: none; border-radius: 50%; background: #F2E7E2; color: var(--ink); font-size: 18px; cursor: pointer; display: none; }
+  .clear.on { display: block; }
+
+  .status { font-size: 14px; color: var(--mute); margin: 4px 4px 14px; min-height: 20px; }
+  .results { display: grid; gap: 14px; }
+  .card { border-radius: 28px; background: linear-gradient(150deg, #fff, var(--blush)); border: 1px solid #EFC3B2; padding: 26px 22px 22px; animation: up .45s cubic-bezier(.2,.7,.2,1) both; }
+  .card .who { font-size: 15px; color: var(--soft); margin: 0 0 6px; }
+  .card .who strong { font-weight: 500; color: var(--ink); }
+  .card .lbl { font-size: 11.5px; letter-spacing: .26em; text-transform: uppercase; color: var(--terra-d); margin: 0 0 4px; }
+  .card h2 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(44px, 13vw, 64px); line-height: 1; margin: 0 0 18px; }
+  .vip { display: inline-block; vertical-align: middle; font: 500 11px 'Jost', sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #fff; background: var(--terra-d); border-radius: 100px; padding: 6px 10px; margin-left: 8px; position: relative; top: -8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .chips li { font-size: 14px; padding: 7px 12px; border-radius: 100px; background: #fff; color: #4F4440; border: 1px solid #F0E2DB; }
+  .chips li.me { background: var(--terra-d); border-color: var(--terra-d); color: #fff; font-weight: 400; }
+  .empty { text-align: center; padding: 34px 18px; border-radius: 26px; border: 1.5px dashed #D9C4BA; }
+  .empty p:first-child { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 28px; color: var(--terra-d); margin: 0 0 6px; }
+  .empty p { font-size: 14px; color: var(--mute); margin: 0; line-height: 1.6; }
+  .note { font-size: 14px; color: var(--mute); margin: 0; }
+
+  .all { margin-top: 34px; }
+  .all h3 { font-size: 12px; letter-spacing: .26em; text-transform: uppercase; color: var(--mute); font-weight: 400; margin: 0 0 14px 4px; }
+  details { background: #fff; border: 1px solid var(--line); border-radius: 20px; margin-bottom: 8px; }
+  details.isvip { background: var(--blush); border-color: #EFC3B2; }
+  summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 16px 20px; border-radius: 20px; }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: 2px solid var(--terra); outline-offset: 2px; }
+  summary .n { font-family: 'Cormorant Garamond', serif; font-size: 24px; line-height: 1.1; }
+  summary .m { font-size: 12.5px; color: var(--mute); white-space: nowrap; }
+  summary .m::after { content: "+"; display: inline-block; width: 18px; text-align: right; color: var(--terra-d); font-size: 18px; }
+  details[open] summary .m::after { content: "–"; }
+  details .chips { padding: 0 16px 18px; }
+
+  footer { text-align: center; margin-top: 44px; font-size: 14px; color: var(--mute); line-height: 1.8; }
+  footer .date { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; color: var(--ink); }
+  @keyframes up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .card { animation: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div class="mono" aria-hidden="true">É<em>S</em></div>
+    <p class="kick">Bienvenue à la soirée</p>
+    <h1>Trouvez <em>votre table</em></h1>
+    <p class="lead">Tapez votre nom ou celui de votre groupe — votre table s'affiche aussitôt.</p>
+  </header>
+
+  <div class="search" role="search">
+    <label for="q">Votre nom</label>
+    <div class="field">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" placeholder="Votre nom…" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search">
+      <button type="button" class="clear" id="clear" aria-label="Effacer la recherche">×</button>
+    </div>
+  </div>
+
+  <p class="status" id="status" aria-live="polite"></p>
+  <section class="results" id="results" aria-label="Résultats"></section>
+
+  <section class="all" id="all" aria-labelledby="allTitle">
+    <h3 id="allTitle"></h3>
+    <div id="list"></div>
+  </section>
+
+  <footer>
+    <div class="date">Élodie &amp; Stéphane · 24 décembre 2026</div>
+    <div>Une question ? Adressez-vous à l'accueil.</div>
+    <a href="../">Voir le site du mariage</a>
+  </footer>
+</main>
+
+<script>
+const PLAN = [
+    { nom: "Essissong", vip: true, invites: ["Madame Ndong MBA", "Anicet Bekale", "Brigitte OBAME", "Obiang Jean Baptiste", "Madame Obiang", "Maman Bella ASSEM MBA", "MBA Jérôme", "Maman Pauline", "Ningone Armande", "M. Nkoume"] },
+    { nom: "Bendome", vip: true, invites: ["Rév. Keshia Charles", "BOUTI Daniel Stéphane", "Madame BOUTI Espérance", "BENGONE Kevin", "BANGOLE YENVOU Lisnel", "BANGOLE YENVOU Paula", "Till Diella", "Olivia OMBOSSO", "Curtis ITSOU", "Claude Rolla"] },
+    { nom: "Effack", vip: true, invites: ["Akame Sammy", "Akame Luce", "M. Nang Sano Joël", "Mme Nang Sano Garcia", "Kontchou Roger", "Kontchou Imelda", "Ayams", "Ayams Diane", "MPONO Djemila", "Ld Linda"] },
+    { nom: "Kessala", vip: true, invites: ["Elisabeth MAPILA", "MPONO Jean-Claude", "Bayeni Jacques", "Bayeni Huguette", "Ntsoumou Gaston", "MAMBEBE Daniel", "Général Otele Makissa", "Madame Makissa", "MVOU Rachelle", "Avomo Sonia"] },
+    { nom: "Mboua", vip: true, invites: ["MPONO Leslie", "AKOUE Jean-Rémy", "MPONO O. Steven", "ANGOUDOU Genypher", "MADJOU M. Lorenz", "Madame MADJOU", "M. Onkassa Edou", "Mme Onkassa Edou", "M. NDOUMOU Franck", "Mme NDOUMOU"] },
+    { nom: "Boumango", vip: true, invites: ["MEYO Therence", "Meyo Serena", "Anguilet Ferdinand", "Anguilet René", "Orphé", "Yvon Nguema", "Flo Nguema", "Kissa Luidine", "Bessacques Carlina", "Edzo Margo"] },
+    { nom: "Mimbang 1", invites: ["Blisse Akare", "Oumar Boungui", "Kombila Darly", "Bissielou Jude", "Fillette", "Danielle", "Étoile", "Derick", "OBAME Martial", "Anouchka"] },
+    { nom: "Mimbang 2", invites: ["Bayone Levy", "Nguema Chado", "Papa de Bayone", "Maman de Bayone", "Amadi Bide", "Ivan", "Stéphane Benze", "Nkouna", "NZE Abou", "Catalan"] },
+    { nom: "On s'informe Family", invites: [] },
+    { nom: "LPA 1", invites: ["M. MOUSSONGO LEMBEMBI Jaic", "Mme MOUSSONGO LEMBEMBI", "M. DINGA MOUSSAVOU", "M. NKOUBOUGA Ruffin", "Mme AUBAME Karen", "Mme SIETY Frida", "SIETY Steven", "OBIANG Jean-Luc", "MOUELE Annick", "Mme NZAMBA"] },
+    { nom: "LPA 2", invites: ["Mbega Steven", "Mavoungou Alix", "MENGUE Hydden", "Ada Stéphanie", "MATIBA Kevin", "Mikambani Junior", "Kombila Vieux Loup", "Kou Mboube Ruth", "Kambissi Christelle", "Palashi Trésor"] },
+    { nom: "Masuku", invites: ["Diane Elodie", "Liélé Aloïse", "Liélé Armand", "Martine Ontango", "Mbani Norbert", "Mbou Etienne", "Mbani Jean Ralus", "Mme Houla Tsantou", "M. Mouiti", "Mme Mouiti (Germaine)"] },
+    { nom: "Siloé", invites: ["Horcyllia", "Melissa", "Fridolin", "Néhémie", "Désirée", "Nena", "Farah", "Therence", "Brook", "Karen"] },
+    { nom: "Maloundou", invites: ["MPONO Carla", "MPONO Elsa", "NSE NGUEMA Zita", "MPONO Rebecca", "Monsieur Lepha", "Madame Lepha", "Mvé Ninon Bertille", "Edysia Flo", "Ngouli Florence", "Okoundji Gad"] },
+    { nom: "Perez 1", invites: ["D. Ursula", "Maman Eugénie", "Zita", "Ariane", "Sonia", "Amelia", "Juste", "Diandra", "Sara", "Ashley"] },
+    { nom: "Perez 2", invites: ["Ornella", "Maman Chantal", "Aunty Grâce", "D. Grâce", "Ariele", "Carole", "Marielle", "Yvi", "Yvon Balondji", "Sabrina Balondji"] },
+    { nom: "San Gel 1", invites: ["Franck", "Stéphane Koussou", "Aminou", "Estelle", "Rudy", "Petit", "Rodolphe", "Claude", "Paul", "Natou (maman Bella)"] },
+    { nom: "Oïda", invites: ["Yné", "Blaise", "Pamelax", "Chandricka", "Hanse", "Ancienne Carly", "Rodann", "Madame Nguema", "Monsieur Nguema", "Claude (ou Geremy)"] },
+    { nom: "LEMA / INSG", invites: ["Taty Coeurcie", "Moukanda Mouyaba Céverine", "Chérubin BOTSO", "Okome Clarette", "Fridolin Koumba-Koumba", "NEKE O. Oxanne", "Naomi Moundung", "M. BOUNDZIOBO Eduardo", "Mme BOUNDZIOBO Cerisa", "Anita TAVARES"] },
+    { nom: "Bonheur", invites: ["Brad", "Fatou", "Leslie", "Gazou", "Jude", "Jemima", "Kenza", "Rick-Paul", "Flore", "Dorcas"] },
+    { nom: "Fang / Téké", invites: ["Maman Kevine", "Moumoune", "Djingeul", "Arlette", "Ismaël", "Past. Marina", "Maman Faveur", "Mombo Nelly", "Ngona Lola", "Balaga Melchi"] },
+    { nom: "Lissémé", invites: ["M. Ganao Clayve", "Mme Ganao Clayve", "M. Ganao Telly", "Mme Ganao Telly", "Bikita Tom", "Oyombo Marie", "Lucresse", "Cardin", "ONTALA", "Maman Célestine"] }
+];
+
+const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const $ = (id) => document.getElementById(id);
+const q = $("q"), results = $("results"), status = $("status"), all = $("all"), clear = $("clear");
+
+function chips(list, hits) {
+  if (!list.length) return '<p class="note">La liste nominative de cette table sera communiquée à l\'accueil.</p>';
+  return '<ul class="chips">' + list.map((n) => '<li' + (hits.includes(n) ? ' class="me"' : '') + '>' + esc(n) + '</li>').join("") + '</ul>';
+}
+
+function render() {
+  const raw = q.value;
+  const words = norm(raw).split(" ").filter(Boolean);
+  clear.classList.toggle("on", raw.length > 0);
+  const params = new URLSearchParams(location.search);
+  if (raw.trim()) params.set("q", raw.trim()); else params.delete("q");
+  history.replaceState(null, "", location.pathname + (params.toString() ? "?" + params : ""));
+
+  if (!words.length || norm(raw).length < 2) {
+    results.innerHTML = ""; status.textContent = ""; all.hidden = false; return;
+  }
+  const match = (s) => { const n = norm(s); return words.every((w) => n.includes(w)); };
+  const found = [];
+  PLAN.forEach((t) => {
+    const hits = t.invites.filter(match);
+    if (hits.length || match(t.nom) || match("table " + t.nom)) found.push({ t, hits });
+  });
+  found.sort((a, b) => b.hits.length - a.hits.length);
+  all.hidden = true;
+
+  if (!found.length) {
+    status.textContent = "";
+    results.innerHTML = '<div class="empty"><p>Nous ne trouvons pas ce nom.</p><p>Essayez votre nom de famille ou votre prénom seul.<br>Sinon, l\'accueil vous orientera avec plaisir.</p></div>';
+    return;
+  }
+  status.textContent = found.length === 1 ? "" : found.length + " tables correspondent — repérez votre nom en couleur.";
+  results.innerHTML = found.slice(0, 8).map(({ t, hits }) =>
+    '<article class="card">' +
+      (hits.length === 1 ? '<p class="who">Bonsoir <strong>' + esc(hits[0]) + '</strong>, vous êtes à la</p>' : '') +
+      '<p class="lbl">Table</p>' +
+      '<h2>' + esc(t.nom) + (t.vip ? '<span class="vip">VIP</span>' : '') + '</h2>' +
+      chips(t.invites, hits) +
+    '</article>').join("");
+}
+
+$("allTitle").textContent = "Les " + PLAN.length + " tables de la soirée";
+$("list").innerHTML = PLAN.map((t) =>
+  '<details' + (t.vip ? ' class="isvip"' : '') + '><summary><span class="n">' + esc(t.nom) + '</span><span class="m">' +
+  (t.vip ? 'VIP · ' : '') + (t.invites.length ? t.invites.length + ' invités' : '10 places') + '</span></summary>' +
+  chips(t.invites, []) + '</details>').join("");
+
+q.addEventListener("input", render);
+clear.addEventListener("click", () => { q.value = ""; render(); q.focus(); });
+const start = new URLSearchParams(location.search).get("q");
+if (start) { q.value = start; }
+render();
+</script>
+</body>
+</html>

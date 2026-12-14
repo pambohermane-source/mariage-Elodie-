@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>QR code du plan de table — Élodie &amp; Stéphane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #EFE7E2; color: #2B2826; font-family: 'Jost', sans-serif; font-weight: 300; }
+  .tools { max-width: 560px; margin: 0 auto; padding: 28px 20px 10px; }
+  .tools label { display: block; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #6E625C; margin-bottom: 8px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .row input { flex: 1 1 260px; font: 300 16px 'Jost', sans-serif; padding: 14px 18px; border: 1.5px solid #E4D3CB; border-radius: 100px; background: #fff; color: #2B2826; outline: none; }
+  .row input:focus { border-color: #C4664A; }
+  .row button { font: 400 13px 'Jost', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #FBF7F4; background: #2B2826; border: none; border-radius: 100px; padding: 14px 24px; cursor: pointer; }
+  .hint { font-size: 14px; color: #6E625C; line-height: 1.6; margin: 10px 4px 0; }
+  .sheet { width: 148mm; min-height: 210mm; margin: 24px auto 40px; background: #FBF7F4; border-radius: 6px; box-shadow: 0 30px 60px -40px rgba(80,40,30,.5); padding: 22mm 16mm 18mm; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .mono { width: 58px; height: 58px; display: grid; place-items: center; border: 1.5px solid #C4664A; border-radius: 50%; font-family: 'Cormorant Garamond', serif; font-size: 24px; margin-bottom: 14px; }
+  .mono em { color: #C4664A; }
+  .k { font-size: 11px; letter-spacing: .34em; text-transform: uppercase; color: #9E4A32; margin: 0 0 10px; }
+  h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 46px; line-height: 1; margin: 0 0 10px; }
+  h1 em { color: #C4664A; }
+  .sub { font-size: 14px; color: #5E504A; margin: 0 0 22px; line-height: 1.6; }
+  .qr { width: 78mm; height: 78mm; padding: 5mm; background: #fff; border-radius: 14px; border: 1px solid #EFC3B2; }
+  .qr svg { width: 100%; height: 100%; display: block; }
+  .url { font-size: 12px; color: #6E625C; margin: 14px 0 0; word-break: break-all; }
+  .foot { margin-top: auto; padding-top: 18px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px; }
+  @page { size: A5; margin: 0; }
+  @media print {
+    body { background: #FBF7F4; }
+    .tools { display: none; }
+    .sheet { margin: 0; box-shadow: none; border-radius: 0; width: 148mm; height: 210mm; }
+  }
+</style>
+</head>
+<body>
+<div class="tools">
+  <label for="url">Adresse du plan de table</label>
+  <div class="row">
+    <input id="url" type="url" placeholder="https://votre-site.pages.dev/plan/">
+    <button type="button" onclick="window.print()">Imprimer (A5)</button>
+  </div>
+  <p class="hint">L'adresse est remplie toute seule quand cette page est ouverte depuis le site en ligne. Vérifiez-la, puis imprimez — ou enregistrez en PDF.</p>
+</div>
+
+<section class="sheet" aria-label="Carte à imprimer">
+  <div class="mono" aria-hidden="true">É<em>S</em></div>
+  <p class="k">Bienvenue à la soirée</p>
+  <h1>Trouvez <em>votre table</em></h1>
+  <p class="sub">Scannez ce code avec l'appareil photo<br>de votre téléphone, puis tapez votre nom.</p>
+  <div class="qr" id="qr" role="img" aria-label="QR code vers le plan de table"></div>
+  <p class="url" id="shown"></p>
+  <div class="foot">Élodie &amp; Stéphane · 24 décembre 2026</div>
+</section>
+
+<script>
+const input = document.getElementById("url");
+if (/^https?:$/.test(location.protocol)) input.value = location.origin + location.pathname.replace(/qr(\.html)?$/, "");
+function draw() {
+  const v = input.value.trim();
+  const box = document.getElementById("qr");
+  document.getElementById("shown").textContent = v;
+  if (!v || typeof qrcode !== "function") { box.innerHTML = ""; return; }
+  const qr = qrcode(0, "M");
+  qr.addData(v);
+  qr.make();
+  box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+}
+input.addEventListener("input", draw);
+draw();
+</script>
+</body>
+</html>
